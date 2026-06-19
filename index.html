@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Ensure perfect scale on mobile Safari and Android Chrome -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Happy Birthday! ❤️</title>
+  
+  <!-- Premium Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;800&family=Playfair+Display:ital,wght@0,600;0,800;1,400;1,600&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Main App Wrapper -->
+  <main id="app" class="app-container">
+    
+    <!-- Background Immersive Light Blobs (from Immersive UI theme) -->
+    <div class="immersive-glow-orbs">
+      <div class="orb orb-rose"></div>
+      <div class="orb orb-purple"></div>
+      <div class="orb orb-amber"></div>
+    </div>
+    
+    <!-- Audio Element for Optional Background Ambient (In case sound is preferred) -->
+    <!-- Sound will be enabled automatically on click gestures -->
+    
+    <!-- STEP 1: Start Screen -->
+    <section id="slide-step1" class="slide active">
+      <div class="ambient-gradient"></div>
+      <div id="start-particles" class="particle-overlay"></div>
+      <div class="content-card glass fade-in-up">
+        <h1 class="elegant-title">A Magical Celebration</h1>
+        <p class="sweet-subtitle font-cursive">For Someone Special...</p>
+        <button id="btn-start" class="btn btn-primary pulse-glow">START ❤️</button>
+      </div>
+    </section>
+
+    <!-- STEP 2: Play Scene 1 Video -->
+    <section id="slide-step2" class="slide">
+      <video id="vid-scene1" class="bg-media" playsinline preload="auto">
+        <source src="assets/Scene1.mp4" type="video/mp4">
+      </video>
+    </section>
+
+    <!-- STEP 3: Display Scene 2 PNG with Speech Bubbles -->
+    <section id="slide-step3" class="slide">
+      <img id="img-scene2" src="assets/Scene2.png" class="bg-media" alt="Scene 2">
+      
+      <!-- Dialogue Bubble -->
+      <div class="glass-dialogue" id="dialogue-box-step3">
+        <div class="speech-tail"></div>
+        <p class="dialogue-text text-glow" id="dialogue-text-step3">Where is the Birthday Girl?</p>
+      </div>
+      
+      <button id="btn-here" class="btn btn-primary pulse-glow hide-init slide-up">I AM HERE ❤️</button>
+    </section>
+
+    <!-- STEP 4: Play Scene 3 Video -->
+    <section id="slide-step4" class="slide">
+      <video id="vid-scene3" class="bg-media" playsinline preload="auto">
+        <source src="assets/Scene3.mp4" type="video/mp4">
+      </video>
+    </section>
+
+    <!-- STEP 5: Scene 4 Image (Shall we celebrate?) -->
+    <section id="slide-step5" class="slide">
+      <img id="img-scene4" src="assets/Scene4.png" class="bg-media" alt="Scene 4">
+      
+      <div class="glass-dialogue" id="dialogue-box-step5">
+        <p class="dialogue-text italic-accent text-glow" id="dialogue-text-step5">Shall we celebrate together? 🎂</p>
+      </div>
+      
+      <button id="btn-cut-cake" class="btn btn-cake-glow hide-init slide-up">CUT THE CAKE 🎂</button>
+    </section>
+
+    <!-- STEP 6: Play Scene 5 Video -->
+    <section id="slide-step6" class="slide">
+      <video id="vid-scene5" class="bg-media" playsinline preload="auto">
+        <source src="assets/Scene5.mp4" type="video/mp4">
+      </video>
+    </section>
+
+    <!-- STEP 7: Play Scene 6 Video -->
+    <section id="slide-step7" class="slide">
+      <video id="vid-scene6" class="bg-media" playsinline preload="auto">
+        <source src="assets/Scene6.mp4" type="video/mp4">
+      </video>
+    </section>
+
+    <!-- STEP 8: Scene 7 Image (I have something for you) -->
+    <section id="slide-step8" class="slide">
+      <img id="img-scene7" src="assets/Scene7.png" class="bg-media" alt="Scene 7">
+      
+      <!-- Sparkle & Heart overlays will be generated here dynamically in JS -->
+      <div id="step8-particles" class="particle-overlay pointer-none"></div>
+      
+      <div class="glass-dialogue" id="dialogue-box-step8">
+        <p class="dialogue-text text-glow" id="dialogue-text-step8">I have something for you ❤️</p>
+      </div>
+      
+      <button id="btn-read" class="btn btn-primary pulse-glow hide-init slide-up">READ 💌</button>
+    </section>
+
+    <!-- STEP 9: Scene 8 Image (FINAL SCREEN - Happy Birthday!) -->
+    <section id="slide-step9" class="slide">
+      <img id="img-scene8" src="assets/Scene8.png" class="bg-media" alt="Scene 8">
+      
+      <!-- Premium Canvas Fireworks -->
+      <canvas id="fireworks-canvas" class="fireworks-layer"></canvas>
+      
+      <!-- Dynamic Floating sparkles/hearts layer -->
+      <div id="step9-particles" class="particle-overlay pointer-none"></div>
+      
+      <!-- Greeting Messages Board -->
+      <div class="celebration-envelope glass" id="card-holder">
+        <div class="messages-container" id="messages-stack">
+          <p class="stacked-msg" id="msg-1">Happy Birthday Payal 🎂</p>
+          <p class="stacked-msg" id="msg-2">May all your dreams come true ✨</p>
+          <p class="stacked-msg" id="msg-3">Keep smiling and shining 🌸</p>
+          <p class="stacked-msg" id="msg-4">Enjoy your special day ❤️</p>
+        </div>
+        
+        <!-- Big final glowing banner -->
+        <h1 class="birthday-banner text-pop-glow" id="final-birthday-message">
+          🎉 HAPPY BIRTHDAY 🎉
+        </h1>
+      </div>
+    </section>
+    
+    <div class="theme-bottom-right-controls">
+      <button class="nav-control-icon-btn" id="btn-restart-flow" title="Restart Flow">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
+        </svg>
+      </button>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

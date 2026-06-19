@@ -1,0 +1,762 @@
+/* Premium Master Stylesheet for Birthday Companion */
+
+:root {
+  --primary-glow: rgba(244, 63, 94, 0.55);
+  --primary-hover: #f43f5e;
+  --gold-glow: rgba(245, 158, 11, 0.5);
+  --glass-bg: rgba(255, 255, 255, 0.03);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.7);
+  --font-cursive: "Dancing Script", cursive;
+  --font-serif: "Playfair Display", serif;
+  --font-sans: "Outfit", "Inter", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+body, html {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #050002;
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  /* Perfect view-fit on mobile screens */
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+/* App Container */
+.app-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Slides System */
+.slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  visibility: hidden;
+  z-index: 10;
+  overflow: hidden;
+  transition: opacity 1.4s cubic-bezier(0.25, 1, 0.5, 1), visibility 1.4s;
+}
+
+.slide.active {
+  opacity: 1;
+  visibility: visible;
+  z-index: 20;
+}
+
+/* Ambient vignette backdrop overlay automatically added above media but below elements */
+.slide::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.65) 100%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Background Media (Images & Videos locked in 3:4 Portrait Aspect Ratio) */
+.bg-media {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(1.0);
+  object-fit: cover;
+  z-index: -2;
+  will-change: transform;
+  border-radius: 12px; /* Subtle premium rounded edge on media frame */
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8);
+}
+
+@media (min-aspect-ratio: 3/4) {
+  /* Screens wider than 3:4 (like desktop, tablets, landscape) */
+  .bg-media {
+    height: 100vh;
+    width: calc(100vh * 3 / 4);
+  }
+}
+
+@media (max-aspect-ratio: 3/4) {
+  /* Screens taller than 3:4 (like standard portrait mobile phones) */
+  .bg-media {
+    width: 100vw;
+    height: calc(100vw * 4 / 3);
+  }
+}
+
+/* Step 1 Start Screen Particles */
+.ambient-gradient {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 50% 50%, #17070f 0%, #050002 100%);
+  z-index: -3;
+}
+
+/* Dynamic zoom-effect triggered on active slide bg-media */
+.slide.active .bg-media {
+  animation: cinematicZoom 18s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+@keyframes cinematicZoom {
+  0% {
+    transform: translate(-50%, -50%) scale(1.0);
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.15);
+  }
+}
+
+/* Glassmorphism containers (configured for Immersive UI blur and shadow depth) */
+.glass {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 40px 100px -20px rgba(0, 0, 0, 0.8);
+  border-radius: 48px;
+}
+
+.content-card {
+  width: 88%;
+  max-width: 440px;
+  padding: 40px 30px;
+  text-align: center;
+  z-index: 30;
+  transform: translateY(20px);
+  opacity: 0;
+}
+
+.slide.active .content-card {
+  transform: translateY(0);
+  opacity: 1;
+  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 1.2s ease-out;
+}
+
+/* Typography styles */
+.elegant-title {
+  font-family: var(--font-serif);
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+  background: linear-gradient(135deg, #ffffff 40%, #fecdd3 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 12px;
+  drop-shadow: 0 0 30px rgba(255, 255, 255, 0.15);
+}
+
+.sweet-subtitle {
+  font-size: 1.5rem;
+  color: #fda4af;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  margin-bottom: 35px;
+}
+
+.font-cursive {
+  font-family: var(--font-cursive);
+}
+
+.text-glow {
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.4);
+}
+
+/* Dialogue Speech Bubble System */
+.glass-dialogue {
+  position: absolute;
+  top: 24vh;
+  left: 50%;
+  transform: translateX(-50%) scale(0.9);
+  width: 85%;
+  max-width: 440px;
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 32px;
+  padding: 24px 30px;
+  text-align: center;
+  z-index: 30;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.slide.active .glass-dialogue {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+  transition-delay: 0.5s;
+}
+
+/* Sweet speech bubble tail in center bottom */
+.speech-tail {
+  position: absolute;
+  bottom: -9px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  width: 18px;
+  height: 18px;
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(40px);
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dialogue-text {
+  font-size: 1.25rem;
+  line-height: 1.4;
+  color: var(--text-primary);
+  font-weight: 500;
+  font-family: var(--font-sans);
+}
+
+.dialogue-text.italic-accent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.35rem;
+}
+
+/* Glowing Interactive Buttons (Crafted from Immersive UI theme) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 34px;
+  border-radius: 50px;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #000000;
+  background: #ffffff;
+  border: 3.5px solid rgba(255, 255, 255, 0.22);
+  cursor: pointer;
+  z-index: 40;
+  outline: none;
+  transform: scale(1);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 0 30px rgba(255, 255, 255, 0.22);
+  overflow: hidden;
+  white-space: nowrap;
+  max-width: 90vw;
+}
+
+.btn:hover {
+  background: #ffffff;
+  box-shadow: 0 0 50px rgba(255, 255, 255, 0.45);
+}
+
+.btn-primary {
+  background: #ffffff;
+  color: #000000;
+}
+
+.btn-cake-glow {
+  background: #ffffff;
+  color: #000000;
+  border-color: rgba(245, 158, 11, 0.3);
+}
+
+/* Glowing Pulsing Aura Anim */
+.pulse-glow {
+  animation: smoothPulse 2.4s infinite;
+}
+
+.btn-cake-glow.pulse-glow {
+  animation: goldPulse 2.4s infinite;
+}
+
+/* Button position in active slides */
+.btn.slide-up {
+  position: absolute;
+  bottom: 16vh;
+  left: 50%;
+  transform: translateX(-50%) translateY(30px);
+}
+
+.slide.active .btn.slide-up {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+/* Hidden elements initialization setup */
+.hide-init {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.8s ease-out, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hide-init.show-btn {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@keyframes smoothPulse {
+  0% {
+    transform: translateX(-50%) scale(1);
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.15), 0 0 0 0 rgba(255, 255, 255, 0.2);
+  }
+  50% {
+    transform: translateX(-50%) scale(1.04);
+    box-shadow: 0 0 50px rgba(255, 255, 255, 0.45), 0 0 15px 12px rgba(255, 255, 255, 0.15);
+  }
+  100% {
+    transform: translateX(-50%) scale(1);
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.15), 0 0 0 0 rgba(255, 255, 255, 0);
+  }
+}
+
+@keyframes goldPulse {
+  0% {
+    transform: translateX(-50%) scale(1);
+    box-shadow: 0 0 30px rgba(245, 158, 11, 0.2), 0 0 0 0 rgba(245, 158, 11, 0.2);
+  }
+  50% {
+    transform: translateX(-50%) scale(1.04);
+    box-shadow: 0 0 50px rgba(245, 158, 11, 0.5), 0 0 15px 12px rgba(245, 158, 11, 0.12);
+  }
+  100% {
+    transform: translateX(-50%) scale(1);
+    box-shadow: 0 0 30px rgba(245, 158, 11, 0.2), 0 0 0 0 rgba(245, 158, 11, 0);
+  }
+}
+
+/* Skip/Continue Helper button in top corner */
+.skip-btn {
+  position: absolute;
+  top: 4vh;
+  right: 5vw;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 8px 16px;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+  color: rgba(255, 255, 255, 0.7);
+  border-radius: 20px;
+  cursor: pointer;
+  z-index: 50;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: all 0.3s;
+  opacity: 0;
+  animation: fadeInDelay 4s forwards;
+}
+
+@keyframes fadeInDelay {
+  to {
+    opacity: 1;
+  }
+}
+
+.skip-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+/* Floating Hearts & Sparkles Overlays */
+.particle-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 15;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.pointer-none {
+  pointer-events: none;
+}
+
+/* CSS particles */
+.floating-heart {
+  position: absolute;
+  color: #ff3366;
+  font-family: serif;
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: floatUp ease-in infinite;
+  text-shadow: 0 0 8px rgba(255, 51, 102, 0.6);
+}
+
+.glowing-sparkle {
+  position: absolute;
+  color: #fcd34d;
+  pointer-events: none;
+  font-size: 1.2rem;
+  will-change: transform, opacity;
+  animation: sparkleTwinkle ease-in-out infinite alternate;
+  text-shadow: 0 0 10px rgba(252, 211, 77, 0.8);
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(110vh) translateX(0) scale(0.6);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  90% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(-10vh) translateX(var(--drift, 50px)) scale(var(--end-scale, 1.1));
+    opacity: 0;
+  }
+}
+
+@keyframes sparkleTwinkle {
+  0% {
+    transform: translate(0, 0) scale(0.2);
+    opacity: 0.1;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--dx, 5px), var(--dy, -5px)) scale(var(--sc, 1.2));
+    opacity: 0;
+  }
+}
+
+/* Typewriter Typing/reveal dialogue class */
+.typing::after {
+  content: "|";
+  animation: caretBlink 0.8s steps(2) infinite;
+  display: inline-block;
+  margin-left: 3px;
+  color: #ff3366;
+}
+
+@keyframes caretBlink {
+  50% { opacity: 0; }
+}
+
+/* Fireworks Canvas Overlays */
+.fireworks-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 12;
+}
+
+/* STEP 9: Final Birthday Enveloping Card Layer */
+.celebration-envelope {
+  width: 90%;
+  max-width: 460px;
+  padding: 30px 24px;
+  z-index: 30;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.messages-container {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: 100%;
+  margin-bottom: 30px;
+}
+
+/* Stacked messages that appear sequential */
+.stacked-msg {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.95);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  transform: translateY(15px);
+  transition: opacity 1s cubic-bezier(0.25, 1, 0.5, 1), transform 1s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.stacked-msg.reveal {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Large Birthday Banner Title */
+.birthday-banner {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  letter-spacing: 1px;
+  font-weight: 800;
+  text-shadow: 0 0 25px rgba(255, 255, 255, 0.5);
+  opacity: 0;
+  transform: scale(0.7);
+  transition: all 1.3s cubic-bezier(0.175, 0.885, 0.32, 1.25);
+  background: linear-gradient(45deg, #ff3366, #ffd3e0, #f59e0b, #ffd3e0, #ff3366);
+  background-size: 200% auto;
+  color: #fff;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shineGradient 6s linear infinite;
+  display: block;
+}
+
+.birthday-banner.reveal {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+@keyframes shineGradient {
+  to {
+    background-position: 200% center;
+  }
+}
+
+/* Responsive Scaling adjusts for smaller devices */
+@media (max-width: 480px) {
+  body {
+    font-size: 14px;
+  }
+  .elegant-title {
+    font-size: 1.8rem;
+  }
+  .sweet-subtitle {
+    font-size: 1.2rem;
+  }
+  .dialogue-text {
+    font-size: 1.05rem;
+  }
+  .glass-dialogue {
+    padding: 16px 20px;
+    width: 90%;
+  }
+  .btn {
+    padding: 11px 22px;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    border-width: 2.5px;
+  }
+  .birthday-banner {
+    font-size: 1.65rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .elegant-title {
+    font-size: 2.8rem;
+  }
+  .sweet-subtitle {
+    font-size: 1.8rem;
+  }
+  .dialogue-text {
+    font-size: 1.45rem;
+  }
+  .birthday-banner {
+    font-size: 2.5rem;
+  }
+  .glass-dialogue {
+    top: 22vh;
+    padding: 26px 36px;
+    max-width: 480px;
+  }
+}
+
+/* ==========================================================================
+   IMMERSIVE UI COHESIVE SYSTEM DECORATION CLASSES
+   ========================================================================== */
+
+/* Elegant Orbs rendering behind slides */
+.immersive-glow-orbs {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.14;
+  mix-blend-mode: screen;
+}
+
+.orb-rose {
+  top: -10%;
+  left: -10%;
+  width: 60vh;
+  height: 60vh;
+  background: #f43f5e;
+  filter: blur(140px);
+}
+
+.orb-purple {
+  bottom: -10%;
+  right: -10%;
+  width: 70vh;
+  height: 70vh;
+  background: #a855f7;
+  filter: blur(160px);
+}
+
+.orb-amber {
+  top: 25%;
+  right: 15%;
+  width: 40vh;
+  height: 40vh;
+  background: #f59e0b;
+  filter: blur(120px);
+  opacity: 0.05;
+}
+
+/* Top Left Brand badge */
+.theme-top-left-label {
+  position: absolute;
+  top: 4vh;
+  left: 5vw;
+  color: rgba(255, 255, 255, 0.3);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  font-weight: 800;
+  z-index: 50;
+  pointer-events: none;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+/* Bottom Left status indicators */
+.theme-bottom-left-status {
+  position: absolute;
+  bottom: 4vh;
+  left: 5vw;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 18px;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  z-index: 50;
+  pointer-events: none;
+}
+
+.status-indicator {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 10px;
+  height: 10px;
+}
+
+.indicator-blur {
+  position: absolute;
+  inset: -4px;
+  background: #f43f5e;
+  filter: blur(6px);
+  border-radius: 50%;
+  animation: miniGlowPulse 2s infinite alternate;
+}
+
+@keyframes miniGlowPulse {
+  to { opacity: 0.4; transform: scale(1.4); }
+}
+
+.indicator-core {
+  width: 8px;
+  height: 8px;
+  background: #f43f5e;
+  border-radius: 50%;
+  z-index: 2;
+}
+
+.status-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.status-label {
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  color: rgba(255, 255, 255, 0.4);
+  font-weight: 800;
+}
+
+.status-value {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 600;
+  letter-spacing: -0.2px;
+  margin-top: 1px;
+}
+
+/* Bottom Right controls */
+.theme-bottom-right-controls {
+  position: absolute;
+  bottom: 4vh;
+  right: 5vw;
+  display: flex;
+  gap: 12px;
+  z-index: 50;
+}
+
+.nav-control-icon-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  outline: none;
+}
+
+.nav-control-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  transform: scale(1.06);
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.hidden-element {
+  display: none !important;
+}
